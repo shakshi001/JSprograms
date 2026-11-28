@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Font Effect</title>
+  </head>
+  <body>
+    <p id="text">Hello , Namaste</p>
+
+    <script>
+      let para = document.getElementById("text");
+      let increasing = true;
+      let size = 10;
+      let timer = setInterval(function () {
+        if (increasing) {
+          size = size + 5;
+          para.style.fontSize = size + "px";
+
+          if (size >= 100) {
+            para.innerHTML = "changing text";
+            increasing = false;
+          }
+        } else {
+          size = size - 5;
+          para.style.fontSize = size + "px";
+        }
+
+        if (size <= 10) {
+          clearInterval(timer);
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>

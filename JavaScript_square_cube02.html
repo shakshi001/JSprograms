@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Square and Cube</title>
+  </head>
+  <body>
+    <h2>Square and cube</h2>
+    <form onSubmit="calculate_square_cube(event)">
+      <label for="number">Enter the value of n</label>
+      <input type="text" id="num" />
+      <button type="submit">Submit</button>
+    </form>
+
+    <script>
+      function calculate_square_cube(event) {
+        event.preventDefault();
+
+        let num1 = Number(document.getElementById("num").value);
+
+        document.write("<table border=1 cellspacing=10 cellpadding=10>");
+        document.write("<tr>");
+        document.write("<th>Number</th>");
+        document.write("<th>Square</th>");
+        document.write("<th>Cube</th>");
+        document.write("</tr>");
+
+        for (let i = 1; i <= num1; i++) {
+          var square = i * i;
+          var cube = i * i * i;
+          document.write("<tr>");
+          document.write("<td>" + i + "</td>");
+          document.write("<td>" + square + "</td>");
+          document.write("<td>" + cube + "</td>");
+          document.write("</tr>");
+        }
+
+        document.write("</table>");
+      }
+    </script>
+  </body>
+</html>

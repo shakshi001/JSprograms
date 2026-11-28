@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript Calculator 01</title>
+    <script>
+      function calculator(operation) {
+        let num1 = Number(document.getElementById("num1").value);
+        let num2 = Number(document.getElementById("num2").value);
+        let para = document.getElementById("res");
+
+        let result;
+
+        if (num1 == null || num2 == null) {
+          para.innerText = "Enter both the number ...";
+        }
+
+        if (operation == "add") {
+          result = num1 + num2;
+        } else if (operation == "sub") {
+          result = num1 - num2;
+        } else if (operation == "mul") {
+          result = num1 * num2;
+        } else if (operation == "divide") {
+          if (num2 == 0) {
+            console.error("Cannot divide by zero ");
+          } else {
+            result = Number(num1 / num2);
+          }
+        } else {
+          para.innerText = "Invalid ... Try again";
+        }
+
+        para.innerText = `Result : ${result}`;
+      }
+    </script>
+  </head>
+  <body>
+    <h1>Calculator</h1>
+
+    <label for="num1">Number 1 :</label>
+    <input type="text" id="num1" name="number1" />
+
+    <label for="num2"> Number 2 : </label>
+
+    <input type="text" id="num2" name="number2" />
+
+    <button onclick="calculator('add')">Addition</button>
+    <button onclick="calculator('sub')">Substraction</button>
+    <button onclick="calculator('mul')">Multiply</button>
+    <button onclick="calculator('divide')">Divide</button>
+
+    <p id="res"></p>
+  </body>
+</html>

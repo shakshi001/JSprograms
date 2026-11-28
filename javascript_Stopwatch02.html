@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>StopWatch</h1>
+    <input type="text" id="time" />
+    <button onclick="stopWatch()">Stopwatch</button>
+    <div id="t"></div>
+
+    <script>
+      let remaining;
+      let timer;
+      function stopWatch() {
+        remaining = Number(document.getElementById("time").value);
+
+        if (remaining == NaN || remaining <= 0) {
+          clearInterval(timer);
+          setInterval(tick, 1000);
+        }
+
+        clearInterval(timer);
+        timer = setInterval(tick, 2000);
+      }
+
+      function tick() {
+        document.getElementById("t").innerHTML = remaining;
+
+        remaining--;
+
+        if (remaining < 0) {
+          clearInterval(timer);
+          document.getElementById("t").innerHTML = "Time Over";
+        }
+      }
+    </script>
+  </body>
+</html>

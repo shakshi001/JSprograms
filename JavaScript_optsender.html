@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OTP SENDER</title>
+  </head>
+  <body>
+    <button onclick="startTimer()" id="mybutton">OTP SENDER</button>
+    <div id="box"></div>
+    <p id="msg"></p>
+
+    <script>
+      let timer;
+      let remaining = 30;
+
+      let button = document.getElementById("mybutton");
+
+      function startTimer() {
+        document.getElementById("box").innerHTML = remaining;
+
+        if (remaining == NaN || remaining < 0) {
+          clearInterval(timer);
+        }
+
+        clearInterval(timer);
+        timer = setInterval(tick, 1000);
+      }
+
+      function tick() {
+        document.getElementById("box").innerHTML = remaining;
+        remaining--;
+        button.disabled = true;
+        document.getElementById("msg").innerHTML = "You can resend it in 30s";
+        if (remaining <= 0) {
+          clearInterval(timer);
+          document.getElementById("box").innerHTML = " ";
+          document.getElementById("msg").innerText = "you can send the otp";
+          button.disabled = false;
+        }
+      }
+    </script>
+  </body>
+</html>

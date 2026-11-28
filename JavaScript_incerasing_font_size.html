@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Font Increase</title>
+  </head>
+  <body>
+    <p id="text">Presidency University</p>
+
+    <script>
+      let size = 10;
+      let timer = setInterval(function () {
+        let para = document.getElementById("text");
+        console.log(para);
+        size += 5;
+
+        para.style.fontSize = size + "px";
+
+        if (size >= 30) {
+          document.getElementById("text").innerHTML =
+            "Hello have a good day ...";
+        }
+        if (size > 50) {
+          clearInterval(timer);
+        }
+      }, 1000);
+    </script>
+  </body>
+</html>
